@@ -1,0 +1,41 @@
+# refreshes play/ (served at /play/, embedded by index.html's play button) with the web build from zoxel's nightly
+#   once a day, two hours after zoxel's nightly (06:17 utc, zoxel/.forgejo/workflows/build.yml), or by hand
+#   (actions, play, run workflow). commits only when the build changed
+#   pushes with the CODEBERG_TOKEN secret (a codeberg token with write:repository) if set, else the job's own token
+name: play
+
+on:
+  schedule:
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: codeberg-tiny
+    container: ghcr.io/catthehacker/ubuntu:act-24.04
+    env:
+      CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: update
+        run: |
+          set -euo pipefail
+          command -v unzip > /dev/null || { apt-get update -qq && apt-get install -y -qq unzip; }
+          bash update_play.sh
+      - name: push
+        run: |
+          set -euo pipefail
+          git add -A play
+          if git diff --cached --quiet; then
+            echo "play/ already has $(cat play/version.txt)"
+            exit 0
+          fi
+          git config user.name "zoxel nightly"
+          git config user.email "noreply@codeberg.org"
+          git commit -m "play: $(cat play/version.txt)"
+          token="${CODEBERG_TOKEN:-${{ github.token }}}"
+          server="${{ github.server_url }}"
+          repo="${{ github.repository }}"
+          git push "https://${repo%%/*}:${token}@${server#https://}/${repo}.git" "HEAD:${{ github.ref_name }}"
