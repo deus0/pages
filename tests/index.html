@@ -95,17 +95,21 @@
         return e;
     };
 
-    const row = (test) => {
+    // why: the failed table's own column; elsewhere a failure's reason is its result's tooltip
+    const row = (test, why) => {
         const tr = document.createElement('tr');
+        const result = cell('td', test.result === 'PASSED' ? 'pass' : 'FAIL', test.result);
+        if (test.why) result.title = test.why;
         tr.append(cell('td', test.name),
-            cell('td', test.seconds.toFixed(2) + 's', 'n' + (test.seconds > budget ? ' slow' : '')),
-            cell('td', test.result === 'PASSED' ? 'pass' : 'FAIL', test.result));
+            cell('td', test.seconds.toFixed(2) + 's', 'n' + (test.seconds > budget ? ' slow' : '')), result);
+        if (why) tr.append(cell('td', test.why || ''));
         return tr;
     };
 
-    const header = () => {
+    const header = (why) => {
         const tr = document.createElement('tr');
         tr.append(cell('th', 'Test'), cell('th', 'Time'), cell('th', 'Result'));
+        if (why) tr.append(cell('th', 'Why'));
         return tr;
     };
 
@@ -116,7 +120,7 @@
             : sort === 'result' ? (a, b) => (a.result === 'PASSED') - (b.result === 'PASSED') || b.seconds - a.seconds
             : (a, b) => b.seconds - a.seconds);
         const all = document.getElementById('all');
-        all.replaceChildren(header(), ...shown.map(row));
+        all.replaceChildren(header(), ...shown.map((t) => row(t)));
     };
 
     const show = (meta) => {
@@ -144,7 +148,7 @@
         }
         const failed = tests.filter((t) => t.result !== 'PASSED');
         document.getElementById('failed_section').hidden = failed.length === 0;
-        document.getElementById('failed').replaceChildren(header(), ...failed.map(row));
+        document.getElementById('failed').replaceChildren(header(true), ...failed.map((t) => row(t, true)));
         draw();
     };
 
@@ -153,8 +157,8 @@
         fetch('results.tsv', { cache: 'no-cache' }).then((r) => r.text()),
     ]).then(([meta, tsv]) => {
         tests = tsv.split('\n').filter((l) => l.trim()).map((l) => {
-            const [name, seconds, result] = l.split('\t');
-            return { name, seconds: parseFloat(seconds) || 0, result: (result || '').trim() };
+            const [name, seconds, result, why] = l.split('\t');
+            return { name, seconds: parseFloat(seconds) || 0, result: (result || '').trim(), why: (why || '').trim() };
         });
         show(meta);
     }).catch(() => {
