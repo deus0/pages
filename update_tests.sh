@@ -25,8 +25,12 @@ if [[ -n "$old" && ! "$new" > "$old" ]]; then
     exit 0
 fi
 
+# every file or none: a missing one (a report half published, an empty results file) keeps tests/ as it is
 for file in "${files[@]:1}"; do
-    curl -sfL -o "$tmp/$file" "$base/$file"
+    if ! curl -sfL -o "$tmp/$file" "$base/$file"; then
+        echo "the tests release has no $file, tests/ kept as it is"
+        exit 0
+    fi
 done
 mkdir -p tests
 for file in "${files[@]}"; do
