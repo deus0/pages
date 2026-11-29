@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # pulls the latest zoxel_web_*.zip from zoxel's nightly release into play/ (served at /play/)
-# run daily by .forgejo/workflows/play.yml
+# run by .forgejo/workflows/update.yml
 # needs curl, grep and unzip
 set -euo pipefail
 cd "$(dirname "$0")"

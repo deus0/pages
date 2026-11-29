@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zoxel Tests</title>
+    <meta name="description" content="Zoxel's automated tests: the latest results of master.">
+    <link rel="icon" href="../icon.png">
+    <link href="https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text: #a07e7e;
+            --red: #7e1111;
+            --red_dark: #270b0b;
+            --panel: #171616;
+            --bg: #000;
+            --pass: #4f7e3a;
+        }
+        body {
+            color: var(--text);
+            background: var(--bg);
+            font: 12px/1.6 'Press Start 2P', monospace;
+            margin: 0;
+        }
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+        h1 { font-size: 24px; color: var(--red); margin: 0 0 12px; text-align: center; }
+        h2 { font-size: 14px; color: var(--red); margin: 32px 0 12px; }
+        .icon { display: block; margin: 0 auto; width: 52px; height: 52px; image-rendering: pixelated; }
+        .summary { text-align: center; }
+        .big { font-size: 18px; }
+        a { color: var(--red); }
+        a:hover, a:focus-visible { color: var(--bg); background: var(--red); }
+        input, button {
+            font: inherit;
+            color: var(--text);
+            background: var(--panel);
+            border: 4px solid var(--red_dark);
+            padding: 8px;
+            margin: 4px 0;
+        }
+        button { cursor: pointer; color: var(--red); }
+        button:hover, button:focus-visible { color: var(--bg); background: var(--red); }
+        input { width: 100%; box-sizing: border-box; }
+        table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+        td, th { padding: 6px 4px; text-align: left; word-break: break-all; }
+        th { color: var(--red); }
+        tr:nth-child(even) td { background: var(--panel); }
+        td.n { text-align: right; white-space: nowrap; }
+        .PASSED { color: var(--pass); }
+        .FAILED { color: var(--red); }
+        .slow { color: #a08a3a; }
+        footer { margin-top: 32px; text-align: center; }
+    </style>
+</head>
+<body>
+<main>
+    <a href="../"><img class="icon" alt="Zoxel" src="../icon.png"></a>
+    <h1>Tests</h1>
+    <div class="summary" id="summary">Loading the latest results...</div>
+
+    <div id="failed_section" hidden>
+        <h2>Failed</h2>
+        <table id="failed"></table>
+    </div>
+
+    <h2>Every test</h2>
+    <input id="filter" placeholder="Filter by name" aria-label="Filter by name">
+    <p>
+        <button data-sort="seconds">Slowest</button>
+        <button data-sort="name">By name</button>
+        <button data-sort="result">Failed first</button>
+    </p>
+    <table id="all"></table>
+
+    <footer>
+        <a href="https://codeberg.org/deus/zoxel/src/branch/master/doc/plans/tests.md">Making them faster</a>
+        <a href="https://github.com/deus0/zoxel/releases/tag/tests">The raw results</a>
+    </footer>
+</main>
+<script>
+    // the latest results of master: meta.json and results.tsv, pulled here by update_tests.sh
+    const repo = 'https://github.com/deus0/zoxel';
+    let tests = [];
+    let budget = 3;
+    let sort = 'seconds';
+
+    const cell = (tag, text, cls) => {
+        const e = document.createElement(tag);
+        e.textContent = text;
+        if (cls) e.className = cls;
+        return e;
+    };
+
+    const row = (test) => {
+        const tr = document.createElement('tr');
+        tr.append(cell('td', test.name),
+            cell('td', test.seconds.toFixed(2) + 's', 'n' + (test.seconds > budget ? ' slow' : '')),
+            cell('td', test.result === 'PASSED' ? 'pass' : 'FAIL', test.result));
+        return tr;
+    };
+
+    const header = () => {
+        const tr = document.createElement('tr');
+        tr.append(cell('th', 'Test'), cell('th', 'Time'), cell('th', 'Result'));
+        return tr;
+    };
+
+    const draw = () => {
+        const filter = document.getElementById('filter').value.toLowerCase();
+        const shown = tests.filter((t) => t.name.toLowerCase().includes(filter));
+        shown.sort(sort === 'name' ? (a, b) => a.name.localeCompare(b.name)
+            : sort === 'result' ? (a, b) => (a.result === 'PASSED') - (b.result === 'PASSED') || b.seconds - a.seconds
+            : (a, b) => b.seconds - a.seconds);
+        const all = document.getElementById('all');
+        all.replaceChildren(header(), ...shown.map(row));
+    };
+
+    const show = (meta) => {
+        budget = meta.budget || budget;
+        const summary = document.getElementById('summary');
+        summary.replaceChildren();
+        const big = cell('p', `${meta.passed}/${meta.total} passed`, 'big ' + (meta.failed || meta.missing_shards ? 'FAILED' : 'PASSED'));
+        const line = cell('p', `${meta.failed} failed, ${meta.slow} over ${budget}s, ${meta.minutes} minutes of tests in all`);
+        const when = document.createElement('p');
+        when.append(`${meta.date.replace('T', ' ').replace('Z', ' utc')}, commit `);
+        const commit = document.createElement('a');
+        commit.href = `${repo}/commit/${meta.sha}`;
+        commit.textContent = meta.sha.slice(0, 9);
+        when.append(commit);
+        if (meta.run) {
+            when.append(', ');
+            const run = document.createElement('a');
+            run.href = meta.run;
+            run.textContent = 'its run';
+            when.append(run);
+        }
+        summary.append(big, line, when);
+        if (meta.missing_shards) {
+            summary.append(cell('p', `${meta.missing_shards} shards wrote no results: their runner died or was cancelled`, 'FAILED'));
+        }
+        const failed = tests.filter((t) => t.result !== 'PASSED');
+        document.getElementById('failed_section').hidden = failed.length === 0;
+        document.getElementById('failed').replaceChildren(header(), ...failed.map(row));
+        draw();
+    };
+
+    Promise.all([
+        fetch('meta.json', { cache: 'no-cache' }).then((r) => r.json()),
+        fetch('results.tsv', { cache: 'no-cache' }).then((r) => r.text()),
+    ]).then(([meta, tsv]) => {
+        tests = tsv.split('\n').filter((l) => l.trim()).map((l) => {
+            const [name, seconds, result] = l.split('\t');
+            return { name, seconds: parseFloat(seconds) || 0, result: (result || '').trim() };
+        });
+        show(meta);
+    }).catch(() => {
+        document.getElementById('summary').textContent = 'No results yet: they come with the next run of master.';
+    });
+
+    document.getElementById('filter').oninput = draw;
+    document.querySelectorAll('[data-sort]').forEach((b) => b.onclick = () => { sort = b.dataset.sort; draw(); });
+</script>
+</body>
+</html>
