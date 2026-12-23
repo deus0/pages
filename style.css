@@ -30,7 +30,7 @@ a, button {
     cursor: pointer;
     transition: 0.2s;
 }
-a:hover, a:focus-visible, button:hover, button:focus-visible { color: var(--bg); background: var(--accent); outline: none; }
+a:hover, a:focus-visible, button:hover, button:focus-visible { border-color: var(--accent); outline: none; }
 footer { margin-top: 40px; }
 
 /* the games */
