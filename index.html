@@ -30,7 +30,7 @@
 
     <h2>Open Source</h2>
     <p>One engine, five games. Free and open source under the GPL, written in C with flecs and SDL.</p>
-    <p><a href="https://github.com/deus0/zoxel">Source</a></p>
+    <p><a id="source" href="https://codeberg.org/deus/zoxel">Source</a></p>
     <a href="tests/">Tests</a>
     <a href="about.html">About</a>
 </main>
@@ -38,6 +38,9 @@
 <script>
     const at = id => document.getElementById(id);
     let shown = 0;     // index in games.js
+    const github = 'https://github.com/deus0/zoxel';
+    const source = location.hostname.endsWith('github.io') ? github : 'https://codeberg.org/deus/zoxel';     // where this page is served from
+    at('source').href = source;
 
     function show(index) {
         shown = (index + games.length) % games.length;
@@ -50,7 +53,8 @@
         at('name').textContent = game.name;
         at('kind').textContent = game.kind;
         at('pitch').textContent = game.pitch;
-        at('nightly').href = `https://github.com/deus0/zoxel/releases/tag/${game.id === 'zoxel' ? 'nightly' : game.id + '-nightly'}`;
+        // codeberg only builds zoxel's nightly
+        at('nightly').href = game.id === 'zoxel' ? `${source}/releases/tag/nightly` : `${github}/releases/tag/${game.id}-nightly`;
         at('inside').replaceChildren(...game.inside.map(text => Object.assign(document.createElement('li'), { textContent: text })));
         at('play').hidden = false;
         at('fullscreen').hidden = true;
