@@ -1,0 +1,49 @@
+# github's own hourly update of play/ and tests/, as .forgejo/workflows/update.yml is codeberg's (see there)
+#   a push with a job's token doesn't rebuild github's site, so the last step asks for it
+name: update
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: update
+        run: |
+          set -euo pipefail
+          bash update_play.sh
+          bash update_tests.sh
+      - name: push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -A play tests
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          branch="${{ github.ref_name }}"
+          lease="$(git rev-parse HEAD)"
+          force=""
+          last="$(git log -1 --format=%s)"
+          if [[ "${last}" == "auto: "* ]]; then
+            git reset --soft HEAD~1
+            force="--force-with-lease=${branch}:${lease}"
+          fi
+          tests="$(grep -o '"sha":"[^"]*"' tests/meta.json 2> /dev/null | cut -d'"' -f4 | cut -c1-9 || true)"
+          git -c user.name="zoxel nightly" -c user.email="noreply@github.com" \
+            commit -m "auto: play $(cat play/*/version.txt | grep -o "[0-9]*_[0-9]*_[0-9]*" | sort | tail -n1), tests ${tests:-none}"
+          git push ${force} origin "HEAD:${branch}"
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
