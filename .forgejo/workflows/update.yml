@@ -1,5 +1,5 @@
 # keeps the site's data fresh, one commit on top that's always replaced, so history doesn't grow:
-#   play/ (served at /play/, the play button): the web build from zoxel's nightly, update_play.sh, only when newer
+#   play/<game>/ (the play buttons): each game's web build from its nightly on github, update_play.sh, only when newer
 #   tests/ (served at /tests/, zoxel's readme badges): the latest test results of master, update_tests.sh, only newer
 # every hour (the tests change with each master push, the nightly once a day, 06:17 utc)
 #   nothing changed: no commit. else if the last commit is already an automatic one (auto: or play:) it's replaced
@@ -42,5 +42,5 @@ jobs:
           fi
           tests="$(grep -o '"sha":"[^"]*"' tests/meta.json 2> /dev/null | cut -d'"' -f4 | cut -c1-9 || true)"
           git -c user.name="zoxel nightly" -c user.email="noreply@codeberg.org" \
-            commit -m "auto: play $(cat play/version.txt), tests ${tests:-none}"
+            commit -m "auto: play $(cat play/*/version.txt | grep -o "[0-9]*_[0-9]*_[0-9]*" | sort | tail -n1), tests ${tests:-none}"
           git push ${force} origin "HEAD:${branch}"

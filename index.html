@@ -1,136 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Remember to minify at https://go.tacodewolff.nl/minify -->
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Zoxel</title>
-    <meta name="description" content="A procedural voxel RPG about exploration, discovery, and the strange things that exist beyond the edge of the known world.">
+    <meta name="description" content="Zoxel, a procedural voxel RPG, and the small games made on its engine. Play them in your browser.">
     <link rel="icon" href="icon.png">
     <link href="https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --text: #a07e7e;
-            --red: #7e1111;
-            --red_dark: #270b0b;
-            --panel: #171616;
-            --bg: #000;
-        }
-        body {
-            color: var(--text);
-            background: var(--bg);
-            font: 12px/1.6 'Press Start 2P', monospace;
-            margin: 0;
-        }
-        main {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 24px 16px;
-            text-align: center;
-        }
-        h1 { font-size: 24px; color: var(--red); margin: 0 0 12px; }
-        h2 { font-size: 14px; color: var(--red); margin: 32px 0 12px; }
-        .icon { width: 52px; height: 52px; image-rendering: pixelated; }
-        .shot {
-            display: block;
-            width: 100%;
-            height: auto;
-            border: 4px solid var(--red_dark);
-            margin: 24px 0;
-        }
-        ul { list-style: none; padding: 0; }
-        li { margin: 8px 0; }
-        a {
-            display: inline-block;
-            color: var(--red);
-            background: var(--bg);
-            padding: 8px 12px;
-            margin: 4px;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-        a:hover, a:focus-visible { color: var(--bg); background: var(--red); }
-        .play a, .play button { border: 4px solid var(--red_dark); background: var(--panel); font-size: 14px; }
-        button {
-            font: inherit;
-            color: var(--red);
-            background: var(--bg);
-            padding: 8px 12px;
-            margin: 4px;
-            border: none;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        button:hover, button:focus-visible { color: var(--bg); background: var(--red); }
-        #game {
-            display: block;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border: 4px solid var(--red_dark);
-            margin: 24px 0;
-            background: #000;
-        }
-        footer { margin-top: 32px; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-    <img class="icon" alt=""
-        src="icon.png">
-    <h1>Zoxel</h1>
-    <p>A procedural voxel RPG about exploration, discovery, and the strange things that exist beyond the edge of the known world.</p>
-
-    <img class="shot" alt="On a town wall: the town to one side, flowers and wilds to the other"
-        src="wall.jpg">
-
-    <p class="play">
+    <div id="stage">
+        <img id="shot" alt="">
+        <button class="arrow" id="previous" aria-label="The game before">&lt;</button>
+        <button class="arrow" id="next" aria-label="The next game">&gt;</button>
+    </div>
+    <div id="icons" role="tablist"></div>
+    <h1 id="name"></h1>
+    <p class="kind" id="kind"></p>
+    <p id="pitch"></p>
+    <p>
         <button id="play">Play</button>
         <button id="fullscreen" hidden>Fullscreen</button>
-        <a href="https://deus0.itch.io/zoxel">itch.io</a>
     </p>
     <p>
-        <a href="https://codeberg.org/deus/zoxel/releases/tag/nightly">All nightly builds</a>
-        <a href="tests/">Tests</a>
+        <a id="download">Windows, Linux, Android</a>
+        <a id="itch" href="https://deus0.itch.io/zoxel">itch.io</a>
     </p>
-
     <h2>What's Inside</h2>
-    <ul>
-        <li>Procedural voxel worlds</li>
-        <li>Walled towns, homes and roads</li>
-        <li>Mountains, forests, lakes, caves and wilderness</li>
-        <li>Combat, items and equipment</li>
-        <li>Character stats and skills</li>
-        <li>Quests, characters and dialogue</li>
-        <li>Split screen local co-op</li>
-    </ul>
+    <ul id="inside"></ul>
 
     <h2>Open Source</h2>
-    <p>Free and open source under the GPL. Written in C with flecs and SDL, and actively developed.</p>
-    <a href="https://codeberg.org/deus/zoxel">Source on Codeberg</a>
-    <a href="https://github.com/deus0/zoxel">Source on GitHub</a>
+    <p>One engine, five games. Free and open source under the GPL, written in C with flecs and SDL.</p>
+    <a href="https://codeberg.org/deus/zoxel">Codeberg</a>
+    <a href="https://github.com/deus0/zoxel">GitHub</a>
+    <a href="tests/">Tests</a>
 
     <footer>
+        <a href="about.html">About Deus</a>
         <a href="https://mastodon.gamedev.place/@deus">Mastodon</a>
         <a href="https://x.com/deusxyz">X</a>
     </footer>
 </main>
+<script src="games.js"></script>
 <script>
-    // swap the screenshot for the latest nightly web build (play/, refreshed by update_play.sh)
-    const play = document.getElementById('play');
-    const fullscreen = document.getElementById('fullscreen');
-    play.onclick = () => {
-        const game = document.createElement('iframe');
-        game.id = 'game';
-        game.src = 'play/';
-        game.title = 'Zoxel';
-        game.allow = 'fullscreen; gamepad; autoplay';
-        document.querySelector('.shot').replaceWith(game);
-        game.onload = () => game.focus();
-        game.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        play.hidden = true;
-        fullscreen.hidden = false;
-        fullscreen.onclick = () => game.requestFullscreen();
+    const at = id => document.getElementById(id);
+    let shown = 0;     // index in games.js
+
+    function show(index) {
+        shown = (index + games.length) % games.length;
+        const game = games[shown];
+        document.querySelector('#stage iframe')?.remove();     // a game left stops
+        document.documentElement.style.setProperty('--accent', game.colors[0]);
+        document.documentElement.style.setProperty('--dark', game.colors[1]);
+        at('shot').src = `games/${game.id}.jpg`;
+        at('shot').alt = `${game.name}, a view in play`;
+        at('name').textContent = game.name;
+        at('kind').textContent = game.kind;
+        at('pitch').textContent = game.pitch;
+        at('download').href = `https://github.com/deus0/zoxel/releases/tag/${game.id === 'zoxel' ? 'nightly' : game.id + '-nightly'}`;
+        at('itch').hidden = game.id !== 'zoxel';
+        at('inside').replaceChildren(...game.inside.map(text => Object.assign(document.createElement('li'), { textContent: text })));
+        at('play').hidden = false;
+        at('fullscreen').hidden = true;
+        [...at('icons').children].forEach((icon, i) => icon.setAttribute('aria-selected', i === shown));
+        history.replaceState(null, '', shown ? `#${game.id}` : location.pathname);
+    }
+
+    at('icons').append(...games.map((game, i) => {
+        const button = document.createElement('button');
+        button.role = 'tab';
+        button.title = game.name;
+        button.onclick = () => show(i);
+        button.append(Object.assign(new Image(), { src: `games/${game.id}.png`, alt: game.name }));
+        return button;
+    }));
+    at('previous').onclick = () => show(shown - 1);
+    at('next').onclick = () => show(shown + 1);
+    addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') show(shown - 1);
+        if (event.key === 'ArrowRight') show(shown + 1);
+    });
+    let from = 0;
+    at('stage').addEventListener('touchstart', event => from = event.touches[0].clientX, { passive: true });
+    at('stage').addEventListener('touchend', event => {
+        const moved = event.changedTouches[0].clientX - from;
+        if (Math.abs(moved) > 50) show(shown + (moved < 0 ? 1 : -1));
+    });
+    at('play').onclick = () => {
+        const frame = document.createElement('iframe');
+        frame.src = `play/${games[shown].id}/index.html`;
+        frame.title = games[shown].name;
+        frame.allow = 'fullscreen; gamepad; autoplay';
+        frame.onload = () => frame.focus();
+        at('stage').append(frame);
+        at('stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        at('play').hidden = true;
+        at('fullscreen').hidden = false;
+        at('fullscreen').onclick = () => frame.requestFullscreen();
     };
+    show(Math.max(0, games.findIndex(game => `#${game.id}` === location.hash)));
 </script>
 </body>
 </html>

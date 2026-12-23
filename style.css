@@ -1,0 +1,56 @@
+:root {
+    --text: #b39a9a;
+    --accent: #c22b2b;
+    --dark: #270b0b;
+    --panel: #171616;
+    --bg: #000;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    color: var(--text);
+    background: var(--bg);
+    font: 12px/1.7 'Press Start 2P', monospace;
+    margin: 0;
+}
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px; text-align: center; }
+h1 { font-size: 24px; color: var(--accent); margin: 0 0 8px; }
+h2 { font-size: 14px; color: var(--accent); margin: 40px 0 12px; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { margin: 8px 0; }
+a, button {
+    display: inline-block;
+    font: inherit;
+    color: var(--accent);
+    background: var(--panel);
+    border: 4px solid var(--dark);
+    padding: 8px 12px;
+    margin: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+a:hover, a:focus-visible, button:hover, button:focus-visible { color: var(--bg); background: var(--accent); outline: none; }
+footer { margin-top: 40px; }
+
+/* the games */
+#stage { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 4px solid var(--dark); background: #000; overflow: hidden; }
+#stage img, #stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+#stage .arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; padding: 14px 10px; }
+#stage iframe { background: #000; }
+#previous { left: 4px; }
+#next { right: 4px; }
+#play { font-size: 18px; padding: 14px 32px; }
+#icons { display: flex; justify-content: center; gap: 8px; margin: 12px 0 24px; }
+#icons button { padding: 4px; margin: 0; opacity: 0.5; line-height: 0; }
+#icons button[aria-selected=true] { opacity: 1; border-color: var(--accent); }
+#icons img { width: 48px; height: 48px; image-rendering: pixelated; }
+.kind { color: var(--accent); opacity: 0.8; margin: 0 0 16px; }
+
+/* about */
+.sheet { max-width: 640px; margin: 24px auto; padding: 16px 24px; text-align: left; background: var(--panel); border: 4px solid var(--dark); }
+.sheet dl { display: grid; grid-template-columns: max-content 1fr; gap: 14px 24px; margin: 0; }
+.sheet dt { color: var(--accent); }
+.sheet dd { margin: 0; }
+.about p { max-width: 640px; margin: 16px auto; text-align: left; }
+@media (max-width: 560px) { .sheet dl { grid-template-columns: 1fr; gap: 4px; } .sheet dd { margin-bottom: 12px; } }
