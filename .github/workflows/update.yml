@@ -44,6 +44,6 @@ jobs:
           fi
           tests="$(grep -o '"sha":"[^"]*"' tests/meta.json 2> /dev/null | cut -d'"' -f4 | cut -c1-9 || true)"
           git -c user.name="zoxel nightly" -c user.email="noreply@github.com" \
-            commit -m "auto: play $(cat play/*/version.txt | grep -o "[0-9]*_[0-9]*_[0-9]*" | sort | tail -n1), tests ${tests:-none}"
+            commit -m "auto: play $(cat play/*/version.txt | grep -oE "[0-9]{4}_[0-9]{2}_[0-9]{2}" | sort | tail -n1), tests ${tests:-none}"
           git push ${force} origin "HEAD:${branch}"
           gh api -X POST "repos/${{ github.repository }}/pages/builds"
