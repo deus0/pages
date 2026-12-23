@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Zoxel</title>
     <meta name="description" content="Zoxel, a procedural voxel RPG, and the small games made on its engine. Play them in your browser.">
-    <link rel="icon" href="icon.png">
+    <link rel="icon" href="games/zoxel.png">
     <link href="https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -24,24 +24,15 @@
         <button id="play">Play</button>
         <button id="fullscreen" hidden>Fullscreen</button>
     </p>
-    <p>
-        <a id="download">Windows, Linux, Android</a>
-        <a id="itch" href="https://deus0.itch.io/zoxel">itch.io</a>
-    </p>
+    <p><a id="nightly" title="Windows, Linux and Android builds, made every night">Nightly</a></p>
     <h2>What's Inside</h2>
     <ul id="inside"></ul>
 
     <h2>Open Source</h2>
     <p>One engine, five games. Free and open source under the GPL, written in C with flecs and SDL.</p>
-    <a href="https://codeberg.org/deus/zoxel">Codeberg</a>
-    <a href="https://github.com/deus0/zoxel">GitHub</a>
+    <p><a href="https://github.com/deus0/zoxel">Source</a></p>
     <a href="tests/">Tests</a>
-
-    <footer>
-        <a href="about.html">About Deus</a>
-        <a href="https://mastodon.gamedev.place/@deus">Mastodon</a>
-        <a href="https://x.com/deusxyz">X</a>
-    </footer>
+    <a href="about.html">About</a>
 </main>
 <script src="games.js"></script>
 <script>
@@ -59,8 +50,7 @@
         at('name').textContent = game.name;
         at('kind').textContent = game.kind;
         at('pitch').textContent = game.pitch;
-        at('download').href = `https://github.com/deus0/zoxel/releases/tag/${game.id === 'zoxel' ? 'nightly' : game.id + '-nightly'}`;
-        at('itch').hidden = game.id !== 'zoxel';
+        at('nightly').href = `https://github.com/deus0/zoxel/releases/tag/${game.id === 'zoxel' ? 'nightly' : game.id + '-nightly'}`;
         at('inside').replaceChildren(...game.inside.map(text => Object.assign(document.createElement('li'), { textContent: text })));
         at('play').hidden = false;
         at('fullscreen').hidden = true;
