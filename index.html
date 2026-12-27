@@ -45,8 +45,8 @@
 <script>
     const at = id => document.getElementById(id);
     let shown = 0;     // index in games.js
-    const github = 'https://github.com/deus0/zoxel';
-    const source = location.hostname.endsWith('github.io') ? github : 'https://codeberg.org/deus/zoxel';     // where this page is served from
+    const github = 'https://github.com/deus0';
+    const source = location.hostname.endsWith('github.io') ? `${github}/zoxel` : 'https://codeberg.org/deus/zoxel';     // where this page is served from
     at('source').href = source;
 
     function show(index) {
@@ -61,7 +61,7 @@
         at('kind').textContent = game.kind;
         at('pitch').textContent = game.pitch;
         // codeberg only builds zoxel's nightly
-        at('nightly').href = game.id === 'zoxel' ? `${source}/releases/tag/nightly` : `${github}/releases/tag/${game.id}-nightly`;
+        at('nightly').href = game.id === 'zoxel' ? `${source}/releases/tag/nightly` : `${github}/${game.repo ?? 'zoxel'}/releases/tag/${game.id}-nightly`;
         at('inside').replaceChildren(...game.inside.map(text => Object.assign(document.createElement('li'), { textContent: text })));
         at('play').hidden = false;
         at('fullscreen').hidden = true;

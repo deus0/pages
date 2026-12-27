@@ -1,5 +1,6 @@
 // the games, a slide each (index.html), in this order. A new game:
-//   - its entry here, "id" the game's folder in zoxel's gam/, colors its buttons' and borders'
+//   - its entry here, "id" the game's folder in zoxel's gam/, colors its buttons' and borders'. One with a project of its
+//     own has "repo", its name on github, on the id's line
 //   - games/<id>.jpg, a view in play (1280x720), and games/<id>.png, its icon (square)
 //   - its web build comes by itself from its nightly on github (update_play.sh reads the ids here)
 const games = [
@@ -13,7 +14,7 @@ const games = [
             'Combat, items and equipment', 'Quests, characters and dialogue', 'Split screen local co-op', 'VR on Quest'],
     },
     {
-        id: 'zixel',
+        id: 'zixel', repo: 'zixel',
         name: 'Zixel',
         kind: '2D platformer',
         colors: ['#7ba3f5', '#1c2a56'],
@@ -37,7 +38,7 @@ const games = [
         inside: ['An island to walk', 'Smooth hills to climb'],
     },
     {
-        id: 'zedit',
+        id: 'zedit', repo: 'zedit',
         name: 'Zedit',
         kind: 'The editor',
         colors: ['#e0a84e', '#3a2708'],
