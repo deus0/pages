@@ -1,0 +1,531 @@
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	maths/perf_shapes	box_block	224.279	ns a test
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	maths/perf_shapes	turned_box_block	330.039	ns a test
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	maths/perf_shapes	turned_box_turned_box	339.945	ns a test
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	maths/perf_shapes	turned_box_apart	23.986	ns a test
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	maths/perf_shapes	turned_box_made	12.038	ns a box
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	maths/perf_shapes	sphere_sphere	1.482	ns a test
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	maths/perf_shapes	ray_box	35.939	ns a test
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	colliders/perf_sphere_pairs	spheres_256	2.042	ns a pair
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	colliders/perf_sphere_pairs	spheres_1024	1.631	ns a pair
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	colliders/perf_sphere_pairs	sphere_bytes	13.000	bytes a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	organ_function	0.194	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	organ_graph	0.219	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	organ_memory	0.094	mb
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_pad_function	17.358	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_pad_graph	29.699	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_pad_memory	14.804	mb
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_glass_function	10.416	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_glass_graph	20.392	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_glass_memory	8.832	mb
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_bass_function	8.444	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_bass_graph	13.200	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_bass_memory	5.888	mb
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_lead_function	15.900	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_lead_graph	27.086	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_lead_memory	12.028	mb
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_wind_function	8.671	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_wind_graph	11.457	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/perf_sound_graphs	synth_wind_memory	5.047	mb
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	none_read	0.000	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	none_gain	0.000	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	none_sum	0.041	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	none_total	0.042	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	none_total_slowest	0.055	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	none_a_thread	0.000	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	none_callback_block	0.000	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	still_read	0.239	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	still_gain	0.419	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	still_sum	0.302	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	still_total	0.960	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	still_total_slowest	4.604	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	still_a_thread	0.165	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	still_callback_block	0.001	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	moving_read	1.836	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	moving_gain	0.489	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	moving_sum	0.314	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	moving_total	2.638	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	moving_total_slowest	4.344	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	moving_a_thread	0.581	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	sounds/mixer_costs	moving_callback_block	0.001	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_piano	2.712	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_piano_square	1.862	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_organ	2.533	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_edm	10.084	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_guitar	8.619	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_flute	7.439	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_violin	4.939	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_saxophone	10.023	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_trumpet	9.865	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_unique	10.636	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_soft_piano	10.693	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_harp	12.779	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_music_box	1.773	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_cello	1.486	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_choir	2.743	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_bell	5.757	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_impact	3.547	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_whoosh	3.400	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_knock	3.149	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_thud	2.521	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_crunch	3.526	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_tock	2.686	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_squelch	2.678	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_rustle	2.976	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_creak	2.280	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_shut	4.346	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_synth_pad	2.291	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_synth_glass	1.549	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_synth_bass	1.833	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_synth_lead	2.545	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_synth_wind	1.877	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_clink	9.663	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_gulp	3.324	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_ethereal	3.870	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_smash_wood	30.022	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_smash_clay	33.040	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_kick	3.836	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_snare	3.579	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_hat	1.228	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_tom	3.377	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	second_crash	3.431	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	realm_song_slowest_frame	31.418	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	realm_song_slowest_note	30.954	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	realm_song_total	2157.897	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	town_song_slowest_frame	29.932	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	town_song_slowest_note	22.019	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	town_song_total	840.122	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	menu_theme_slowest_frame	29.399	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	menu_theme_slowest_note	14.428	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	menu_theme_total	2108.625	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	jingle_level_up	90.045	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	jingle_quest_taken	47.919	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	jingle_quest_handed_in	87.988	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_jump	2.435	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_land	3.597	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_hit	0.438	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_swing	0.831	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_out_of_range	2.196	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_no_resource	1.598	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_block_hit	0.494	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_block_hard	0.493	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_consume	3.469	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_place	3.419	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_aura	0.533	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_block_damage	0.475	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_block_break	1.865	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_level_up	7.495	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_click	3.250	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_click_rare	6.399	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_start	7.492	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_ui_open	3.841	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_splash	1.029	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_door_open	1.243	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_door_close	1.446	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	effect_death	1.222	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_piano	0.477	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_piano_square	0.477	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_organ	0.483	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_edm	0.477	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_guitar	0.493	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_flute	0.503	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_violin	0.508	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_saxophone	0.467	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_trumpet	0.482	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_unique	0.494	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_soft_piano	0.350	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_harp	0.344	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_music_box	0.356	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_cello	0.360	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_choir	0.366	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_bell	0.364	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_impact	3.525	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_whoosh	3.362	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_knock	0.365	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_thud	2.471	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_crunch	0.365	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_tock	0.368	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_squelch	2.642	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_rustle	0.366	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_creak	2.243	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_shut	4.292	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_synth_pad	0.370	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_synth_glass	0.346	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_synth_bass	0.362	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_synth_lead	0.361	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_synth_wind	0.356	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_clink	0.370	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_gulp	3.285	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_ethereal	0.370	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_smash_wood	31.147	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_smash_clay	0.378	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_kick	3.808	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_snare	3.548	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_hat	0.422	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_tom	3.327	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_second_crash	0.366	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_realm_song_slowest_frame	1.753	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_realm_song_slowest_note	0.804	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_realm_song_total	109.774	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_town_song_slowest_frame	2.368	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_town_song_slowest_note	1.527	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_town_song_total	108.461	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_menu_theme_slowest_frame	2.491	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_menu_theme_slowest_note	0.847	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_menu_theme_total	237.025	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_jingle_level_up	8.644	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_jingle_quest_taken	3.224	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_jingle_quest_handed_in	8.198	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_jump	0.121	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_land	0.167	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_hit	0.039	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_swing	0.074	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_out_of_range	0.151	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_no_resource	0.281	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_block_hit	0.039	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_block_hard	0.123	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_consume	0.188	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_place	0.192	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_aura	0.043	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_block_damage	0.036	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_block_break	0.324	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_level_up	1.301	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_click	0.222	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_click_rare	0.135	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_start	1.311	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_ui_open	0.077	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_splash	0.107	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_door_open	0.144	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_door_close	0.097	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_effect_death	0.139	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_organ_function	0.205	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_organ_graph	0.256	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_sounds_slowest	65.803	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_sounds_total	674.462	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	base_sounds_memory	19.287	mb
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	resampling_songs	83.795	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	shaping_songs	134.952	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	copied_songs_total	378.993	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	copied_songs_a_frame	0.029	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	copied_songs_slowest_frame	2.831	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	copied_songs_slowest_start	1.434	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	read_songs_total	3154.082	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	read_songs_a_frame	0.245	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	read_songs_slowest_frame	0.715	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	read_songs_slowest_start	0.048	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	resampling_effects	9.320	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	shaping_effects	21.207	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	resampling_piano_second	0.071	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	shaping_piano_second	0.379	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	resampling_soft_piano_second	0.095	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	shaping_soft_piano_second	0.147	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	kept_notes_songs	74.000	notes
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	kept_memory_songs	20.028	mb
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	kept_notes_effects	213.000	notes
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	kept_memory_effects	13.568	mb
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	kept_notes_realm	282.000	notes
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	musics/sound_costs	kept_memory_realm	32.850	mb
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	raycasts/perf_camera_rays	camera_ray	262.157	ns a camera
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	frames	10.000	frames
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	idle_frame	37.361	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	drawing_per_texture	-0.106	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	total	341.717	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	per_texture	1.139	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	slowest_frame	51.720	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	system	app_gpu_end_system	[28.08] ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	system	texture_stack_system	[18.35] ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	systems	46.427	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	merges	-1.991	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	observers	-1.147	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	commands	41.000	commands
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	tables	7.000	tables
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	adds	0.033	per texture
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	removes	0.070	per texture
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	sets	0.033	per texture
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	deletes	0.000	per texture
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	observers_ran	2.360	per texture
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	textures/perf_texture_graphs	moved		
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	loose3/perf_crowd	spread_100	4656.117	ns a frame
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	loose3/perf_crowd	crowd_100	246718.700	ns a frame
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	loose3/perf_crowd	line_100	34160.433	ns a frame
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	loose3/perf_crowd	spread_300	14412.783	ns a frame
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	loose3/perf_crowd	crowd_300	893745.300	ns a frame
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	loose3/perf_crowd	line_300	100228.567	ns a frame
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	loose3/perf_loose	loose_none	5081.450	ns a frame
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	loose3/perf_loose	loose_still	53149.467	ns a frame
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	loose3/perf_loose	loose_pushed	1007830.550	ns a frame
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	meshing3/perf_meshing	world_meshed	60.532	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_locomotion	walk_swing	2383.738	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_locomotion	walk_feet	1684.165	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_locomotion	walk_legs	2214.987	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_locomotion	balance_steady	158.623	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_locomotion	head_steady	500.716	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_locomotion	balance_unsteady	2709.993	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_handling	handling_empty	61.316	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_handling	handling_hands_empty	194.409	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_handling	handling_held	3128.886	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_handling	handling_hands_held	3895.449	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	bones/perf_handling	handling_loose_held	6396.647	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	lights/perf_lights	grid_depth_5	1681642.306	ns a chunk
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	lights/perf_lights	grid_glow_depth_5	1681923.500	ns a chunk
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	lights/perf_lights	grid_depth_4	1454324.650	ns a chunk
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	lights/perf_lights	grid_glow_depth_4	1477187.188	ns a chunk
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	lights/perf_lights	grid_depth_3	1708387.719	ns a chunk
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	lights/perf_lights	grid_glow_depth_3	1711784.281	ns a chunk
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	models/perf_wfc	all_seeds	219.042	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	models/perf_wfc	slowest_seed	85.919	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/tables_stream	tables_made	62.000	tables
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load	12.810	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_thread_slowest	34.444	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_thread_average	9.164	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_sdl	26.076	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_lights3	3.386	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_render_cameras	1.785	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_meshing3	1.249	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_portals	0.582	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_towns	0.222	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_streaming	0.166	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_biomes	0.139	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_models	0.122	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_caves	0.085	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_vodes3	0.073	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	load_module_rendering3	0.053	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	idle_thread_slowest	32.436	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	idle_thread_average	8.188	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	idle_module_sdl	26.148	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	idle_module_render_cameras	3.169	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	idle_module_lights3	2.632	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	idle_module_portals	0.096	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	idle_module_streaming	0.055	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	step_average	10.500	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	step_slowest	11.307	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	stream_thread_slowest	35.244	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	stream_thread_average	9.067	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	stream_module_sdl	26.033	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	stream_module_lights3	5.526	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	stream_module_render_cameras	3.074	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	stream_module_portals	0.100	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	stream_module_streaming	0.072	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	voxel_terrains/perf_terrain	stream_module_towns	0.060	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	block_solid	12.542	ns a read
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	block_solid_next_chunk	11.026	ns a read
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	box_clear	56.557	ns a box
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	push_out	421.040	ns a box
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	push_out_4_blocks	953.776	ns a box
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	sweep	150.826	ns a metre moved
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	gather_body	112.960	ns a body of [1.2] chunks
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	solid_table	739.319	ns a table
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	cells_today_character	42.420	ns a box of [2.9] blocks
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	cells_walk_character	107.095	ns a box of [2.9] blocks
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	cells_today_4_blocks	130.201	ns a box of [12.0] blocks
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	cells_walk_4_blocks	129.532	ns a box of [12.0] blocks
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	cells_today_large	1612.045	ns a box of [150.0] blocks
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	cells_walk_large	271.274	ns a box of [150.0] blocks
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_queries	scratch_bytes	868.000	bytes on a worker's stack a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_bodies	still	3824.860	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_bodies	walk	3817.644	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_bodies	thrown	4589.417	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_bodies	tumble	2540.748	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_bodies	parts	7524.673	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_bodies	body_bytes	17.000	bytes a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_bodies	door_bytes	25.000	bytes a solid moving body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_bodies	idle_bytes	37.000	bytes a character no running system reads
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_doors	doors_0	3816.863	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_doors	doors_16	5223.720	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrain_collisions/perf_voxel_doors	doors_64	9264.460	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	poly_terrains/perf_poly_shapes	capsule_triangle	121.880	ns a test
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	poly_terrains/perf_poly_shapes	capsule_ground	1083.136	ns a capsule
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	poly_terrains/perf_poly_shapes	height_at	6.242	ns a read
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	poly_terrains/perf_poly_bodies	still	2730.867	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	poly_terrains/perf_poly_bodies	walk	2039.403	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	poly_terrains/perf_poly_bodies	thrown	4320.245	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	poly_terrains/perf_poly_bodies	body_bytes	21.000	bytes a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_queries	terrain_read_4_chunks	339.763	ns a terrain
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_queries	tile_solid	8.823	ns a read
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_queries	tile_air	6.206	ns a read
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_queries	tile_next_chunk_of_4	9.692	ns a read
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_queries	terrain_read_64_chunks	2027.280	ns a terrain
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_queries	tile_next_chunk_of_64	26.845	ns a read
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_bodies	walk_4_chunks	77.632	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_bodies	walk_64_chunks	101.056	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_bodies	fall_4_chunks	99.121	ns a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_bodies	body_bytes	17.000	bytes a body
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	tile_terrains/perf_tile_bodies	scratch_bytes	288.000	bytes on a worker's stack and 16 a chunk
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	vrays/perf_voxel_rays	reach	445.018	ns a ray
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	vrays/perf_voxel_rays	along	3052.440	ns a ray
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	vrays/perf_voxel_rays	sky	492.512	ns a ray
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	vrays/perf_voxel_rays	characters	4308.344	ns a ray
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	vrays/perf_voxel_rays	ray_bytes	144.000	bytes a caster keeps
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	place_ms	13.396	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	place_ms_spread	27.153	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	place_frames	1.000	frames
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	place_frames_spread	0.000	frames
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	spawn_ms	41.392	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	spawn_ms_spread	20.108	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	spawn_frames	1.000	frames
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	spawn_frames_spread	0.000	frames
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	remove_ms	67.729	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	remove_ms_spread	25.191	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	remove_frames	2.000	frames
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	remove_frames_spread	0.000	frames
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	despawn_ms	0.144	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	despawn_ms_spread	0.029	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	despawn_frames	0.000	frames
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	despawn_frames_spread	0.000	frames
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	links	768.000	links
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	links_bytes	6144.000	bytes
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	octree_bytes	48272.000	bytes
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	items/perf_vode_edits	slowest_frame_ms	63.578	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	step_average	15.148	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	step_slowest	15.209	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	thread_slowest	49.533	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	thread_average	13.170	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_sdl	22.587	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_rendering3	8.957	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_lights3	5.299	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_meshing3	4.167	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_render_cameras	2.768	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_terrain_collisions	0.851	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_bones	0.709	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_transforms3	0.603	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_canvas3	0.449	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_actions	0.381	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_portals	0.369	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_layouts	0.196	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_ai	0.158	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_towns	0.113	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_controllers3	0.107	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_ik	0.105	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_rendering2	0.100	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_statsui	0.096	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_loose3	0.093	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_transforms2	0.084	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_streaming	0.083	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_stats	0.080	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_vrays	0.074	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_vodes3	0.060	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_quests	0.058	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_voxel_terrains	0.058	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_sky	0.056	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_characters3	0.056	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_motion	0.055	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_chunks3	0.053	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream	module_maps	0.051	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	step_average	13.929	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	step_slowest	15.639	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	thread_slowest	51.168	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	thread_average	13.561	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_sdl	22.658	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_rendering3	10.550	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_lights3	5.010	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_meshing3	4.479	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_render_cameras	2.722	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_terrain_collisions	0.833	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_transforms3	0.615	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_bones	0.613	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_canvas3	0.470	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_actions	0.372	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_portals	0.352	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_layouts	0.192	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_lines3	0.156	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_ai	0.152	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_towns	0.106	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_ik	0.105	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_controllers3	0.104	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_rendering2	0.101	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_statsui	0.097	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_loose3	0.089	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_transforms2	0.084	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_streaming	0.082	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_stats	0.080	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_vrays	0.078	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_particles3	0.072	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_sky	0.061	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_quests	0.058	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_voxel_terrains	0.058	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_motion	0.054	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_characters3	0.054	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_edge	module_vodes3	0.051	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_fly	near_lod_latency	0.000	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_fly	near_lod_latency_most	0.000	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_fly	near_lod_behind_at_end	1.785	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	thread_slowest	89.963	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	thread_average	24.100	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_rendering3	48.062	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_sdl	22.558	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_lights3	5.971	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_render_cameras	3.402	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_meshing3	1.778	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_bones	1.386	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_saves	1.264	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_terrain_collisions	0.639	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_transforms3	0.518	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_portals	0.395	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_canvas3	0.373	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_actions	0.289	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_vodes3	0.221	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_chunks3	0.200	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_towns	0.198	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_layouts	0.187	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_ai	0.179	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_heights	0.134	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_models	0.118	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_particles3	0.115	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_ik	0.109	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_controllers3	0.108	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_rendering2	0.108	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_loose3	0.102	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_streaming	0.101	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_maps	0.095	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_statsui	0.090	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_transforms2	0.087	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_stats	0.087	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_vrays	0.080	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_voxel_terrains	0.079	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_textures	0.066	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_npcs	0.057	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_dungeons	0.056	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_sky	0.053	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	module_characters3	0.050	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	stream_step_median	0.064	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	stream_step_p95	0.082	s
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	stream_steps_unsettled	29.000	steps
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	chunks_a_second	23.681	chunks
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	frame_ms_median	59.244	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	frame_ms_p95	178.752	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	frame_ms_max	648.034	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_stream_game	hitches_over_33ms	1561.000	frames
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	thread_slowest	37.435	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	thread_average	9.507	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_sdl	25.199	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_meshing3	3.221	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_lights3	2.917	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_render_cameras	2.565	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_rendering3	2.218	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_bones	0.127	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_portals	0.112	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_towns	0.091	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_layouts	0.089	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_terrain_collisions	0.079	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_rendering2	0.079	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_streaming	0.070	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_transforms2	0.060	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	module_transforms3	0.050	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_idle	mesh_dirty_idle	0.000	events
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	thread_slowest	31.514	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	thread_average	8.018	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_sdl	22.597	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_render_cameras	2.590	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_rendering3	2.555	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_lights3	2.505	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_bones	0.115	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_portals	0.110	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_towns	0.088	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_layouts	0.085	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_rendering2	0.078	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_terrain_collisions	0.074	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_streaming	0.073	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	module_transforms2	0.062	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	frame_average	32.925	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	frame_slowest	41.156	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	chunk_frustum_system	0.026	ms
+2026-12-27T09:52:22Z	e13dc598dfd8278ca89cdc00d989492ebc3b6321	terrains/perf_rotate	merges	0.129	ms
