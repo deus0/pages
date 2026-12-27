@@ -30,7 +30,7 @@ const games = [
         inside: ['A new land each world', 'Water and rock in your way', 'The swarm is on its way'],
     },
     {
-        id: 'zeland',
+        id: 'zeland', repo: 'zeland',
         name: 'Zeland',
         kind: '3D island walk',
         colors: ['#8ed3f2', '#153342'],
