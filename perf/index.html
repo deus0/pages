@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zoxel Perf</title>
+    <meta name="description" content="Zoxel's speed: what its perf tests measured, night by night.">
+    <link rel="icon" href="../icon.png">
+    <link href="https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../report.css">
+    <script src="../report.js"></script>
+</head>
+<body>
+<main>
+    <a href="../"><img class="icon" alt="Zoxel" src="../icon.png"></a>
+    <h1>Perf</h1>
+    <div class="summary" id="summary">Loading the latest numbers...</div>
+
+    <div id="modules_section" hidden>
+        <h2>Milliseconds a frame by module</h2>
+        <p id="scenes"></p>
+        <div id="modules"></div>
+    </div>
+
+    <h2 id="picked">Its runs</h2>
+    <div id="large"></div>
+
+    <div id="changed_section" hidden>
+        <h2>Changed</h2>
+        <table id="changed"></table>
+    </div>
+
+    <h2>Every number</h2>
+    <p>Press one to see its runs above.</p>
+    <input id="filter" placeholder="Filter by name" aria-label="Filter by name">
+    <p>
+        <button data-sort="name">By name</button>
+        <button data-sort="change">Changed most</button>
+        <button data-sort="count">Most numbers</button>
+    </p>
+    <div id="all"></div>
+
+    <footer>
+        <a href="../tests/">Tests</a>
+        <a href="https://github.com/deus0/zoxel/releases/tag/perf">The raw numbers</a>
+    </footer>
+</main>
+<script>
+    // every number of the last runs: meta.json and history.tsv, pulled here by update_perf.sh
+    //  a run is on whichever shared machine it got, so a number is set against its usual one, never the run before alone
+    const repo = 'https://github.com/deus0/zoxel';
+    const usualRuns = 7;    // the usual: the median of this many runs before
+    const usualLeast = 3;   // fewer than this and there's no usual yet
+    const changedFrom = 25; // percent off it to be listed as changed
+    const first = ['perf_stream_game', 'frame_ms_median'];  // whose runs are drawn before one is picked
+    const modulePart = 'module_';   // a scene's modules: its numbers named so (src/terrains/voxel/tst/frames.c)
+    let numbers = [];
+    let sort = 'name';
+
+    const median = (values) => {
+        const sorted = [...values].sort((a, b) => a - b);
+        const half = sorted.length >> 1;
+        return sorted.length % 2 ? sorted[half] : (sorted[half - 1] + sorted[half]) / 2;
+    };
+
+    const pick = (n, scroll) => {
+        by('picked').textContent = `${n.test} ${n.what}, ${n.unit}`;
+        by('large').replaceChildren(largeLine(n.runs, n.unit, Math.min(720, by('large').clientWidth || 720)));
+        if (scroll) by('picked').scrollIntoView({ block: 'start' });
+    };
+
+    const row = (n, name) => {
+        const tr = document.createElement('tr');
+        const change = cell('td', n.change === null ? '' : `${n.change > 0 ? '+' : ''}${n.change.toFixed(0)}%`,
+            'n' + (n.changed ? (n.change > 0 ? ' slower' : ' faster') : ''));
+        const runs = document.createElement('td');
+        runs.append(smallLine(n.runs.map((r) => r.value)));
+        tr.append(cell('td', name), cell('td', `${shownNumber(n.now)} ${n.unit}`, 'n'),
+            cell('td', n.usual === null ? '' : shownNumber(n.usual), 'n usual'), change, runs);
+        tr.className = 'pick';
+        tr.tabIndex = 0;
+        tr.onclick = () => pick(n, true);
+        tr.onkeydown = (event) => event.key === 'Enter' && pick(n, true);
+        return tr;
+    };
+
+    const header = () => {
+        const tr = document.createElement('tr');
+        tr.append(cell('th', 'Number'), cell('th', 'Now'), cell('th', 'Usual', 'usual'), cell('th', 'Change'), cell('th', 'Runs'));
+        return tr;
+    };
+
+    const most = (list) => Math.max(0, ...list.map((n) => Math.abs(n.change || 0)));
+
+    const draw = () => {
+        const filter = by('filter').value.toLowerCase();
+        const shown = numbers.filter((n) => `${n.module}/${n.test} ${n.what}`.toLowerCase().includes(filter));
+        const groups = [...grouped(shown, (n) => n.module)].map(([name, of]) => ({ name, of }));
+        groups.sort(sort === 'change' ? (a, b) => most(b.of) - most(a.of) : sort === 'count' ? (a, b) => b.of.length - a.of.length
+            : (a, b) => a.name.localeCompare(b.name));
+        const inside = sort === 'change' ? (a, b) => Math.abs(b.change || 0) - Math.abs(a.change || 0)
+            : (a, b) => a.test.localeCompare(b.test) || a.what.localeCompare(b.what);
+        drawGroups(by('all'), groups.map((g) => {
+            const changed = g.of.filter((n) => n.changed).length;
+            return { name: g.name, texts: [[`${changed} changed`, ''], [`${g.of.length} ${g.of.length === 1 ? 'number' : 'numbers'}`, '']].slice(changed ? 0 : 1),
+                rows: () => g.of.sort(inside).map((n) => row(n, `${n.test} ${n.what}`)) };
+        }), header, filter !== '');
+    };
+
+    // the scenes that time their modules, one's drawn at a time
+    const drawModules = () => {
+        const scenes = grouped(numbers.filter((n) => n.what.includes(modulePart)),
+            (n) => `${n.test} ${n.what.slice(0, n.what.indexOf(modulePart))}`.replace(/[ _]+$/, ''));
+        by('modules_section').hidden = scenes.size === 0;
+        const names = [...scenes.keys()].sort((a, b) => (b === first[0]) - (a === first[0]) || a.localeCompare(b));
+        const scene = (name) => {
+            buttons.forEach((b) => b.classList.toggle('on', b.textContent === name));
+            bars(by('modules'), scenes.get(name).sort((a, b) => b.now - a.now).map((n) => ({
+                name: n.what.slice(n.what.indexOf(modulePart) + modulePart.length), value: n.now,
+                title: n.usual === null ? '' : `usually ${shownNumber(n.usual)} ms`, open: () => pick(n, true),
+            })), 16, (v) => `${shownNumber(v)} ms`);
+        };
+        const buttons = names.map((name) => {
+            const button = cell('button', name);
+            button.onclick = () => scene(name);
+            return button;
+        });
+        by('scenes').replaceChildren(...buttons);
+        if (names.length) scene(names[0]);
+    };
+
+    const read = (tsv) => {
+        const runs = [];
+        const found = new Map();
+        for (const l of tsv.split('\n')) {
+            const [date, sha, path, what, value, unit] = l.split('\t');
+            if (!unit) continue;
+            if (runs[runs.length - 1] !== date) runs.push(date);
+            const at = path.indexOf('/'), key = `${path}\t${what}`;
+            if (!found.has(key)) found.set(key, { module: at < 0 ? 'whole game' : path.slice(0, at), test: path.slice(at + 1), what, unit: unit.trim(), runs: [] });
+            found.get(key).runs.push({ date, value: parseFloat(value) || 0 });
+        }
+        // one the last run didn't have (its test failed, or is gone) isn't now's
+        const last = runs[runs.length - 1];
+        numbers = [...found.values()].filter((n) => n.runs[n.runs.length - 1].date === last);
+        for (const n of numbers) {
+            n.now = n.runs[n.runs.length - 1].value;
+            const before = n.runs.slice(0, -1).slice(-usualRuns).map((r) => r.value);
+            n.usual = before.length >= usualLeast ? median(before) : null;
+            n.change = n.usual ? (n.now - n.usual) / n.usual * 100 : null;
+            n.changed = n.change !== null && Math.abs(n.change) >= changedFrom;
+        }
+        return runs.length;
+    };
+
+    const show = (meta, runs) => {
+        const changed = numbers.filter((n) => n.changed).sort((a, b) => b.change - a.change);
+        const slower = changed.filter((n) => n.change > 0).length;
+        const when = document.createElement('p');
+        const commit = cell('a', meta.sha.slice(0, 9)), run = cell('a', 'its run');
+        commit.href = `${repo}/commit/${meta.sha}`;
+        run.href = meta.run;
+        when.append(`${meta.date.replace('T', ' ').replace('Z', ' utc')}, commit `, commit, ', ', run);
+        by('summary').replaceChildren(
+            cell('p', `${new Set(numbers.map((n) => n.test)).size} tests, ${numbers.length} numbers`, 'big'),
+            cell('p', `${slower} slower, ${changed.length - slower} faster than usual, ${runs} runs`), when,
+            cell('p', 'Lower is better. Measured on shared machines without a graphics card: watch the line, not one night.'));
+        by('changed_section').hidden = changed.length === 0;
+        by('changed').replaceChildren(header(), ...changed.map((n) => row(n, `${n.test} ${n.what}`)));
+        drawModules();
+        pick(numbers.find((n) => n.test === first[0] && n.what === first[1]) || numbers[0], false);
+        sorts((order) => { sort = order; draw(); });
+        draw();
+    };
+
+    Promise.all([
+        fetch('meta.json', { cache: 'no-cache' }).then((r) => r.json()),
+        fetch('history.tsv', { cache: 'no-cache' }).then((r) => r.text()),
+    ]).then(([meta, tsv]) => show(meta, read(tsv))).catch(() => {
+        by('summary').textContent = 'No numbers yet: they come with the next nightly run.';
+    });
+
+    by('filter').oninput = draw;
+</script>
+</body>
+</html>

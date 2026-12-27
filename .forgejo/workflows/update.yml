@@ -1,6 +1,7 @@
 # keeps the site's data fresh, one commit on top that's always replaced, so history doesn't grow:
 #   play/<game>/ (the play buttons): each game's web build from its nightly on github, update_play.sh, only when newer
 #   tests/ (served at /tests/, zoxel's readme badges): the latest test results of master, update_tests.sh, only newer
+#   perf/ (served at /perf/): the perf tests' numbers of the last nights, update_perf.sh, only newer
 # every hour (the tests change with each master push, the nightly once a day, 06:17 utc)
 #   nothing changed: no commit. else if the last commit is already an automatic one (auto: or play:) it's replaced
 #   (force push), else an auto: commit goes on top. pushed with the job's own token
@@ -25,10 +26,11 @@ jobs:
           command -v unzip > /dev/null || { apt-get update -qq && apt-get install -y -qq unzip; }
           bash update_play.sh
           bash update_tests.sh
+          bash update_perf.sh
       - name: push
         run: |
           set -euo pipefail
-          git add -A play tests
+          git add -A play tests perf
           if git diff --cached --quiet; then
             exit 0
           fi

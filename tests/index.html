@@ -7,54 +7,8 @@
     <meta name="description" content="Zoxel's automated tests: the latest results of master.">
     <link rel="icon" href="../icon.png">
     <link href="https://fonts.googleapis.com/css?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --text: #a07e7e;
-            --red: #7e1111;
-            --red_dark: #270b0b;
-            --panel: #171616;
-            --bg: #000;
-            --pass: #4f7e3a;
-        }
-        body {
-            color: var(--text);
-            background: var(--bg);
-            font: 12px/1.6 'Press Start 2P', monospace;
-            margin: 0;
-        }
-        main {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 24px 16px;
-        }
-        h1 { font-size: 24px; color: var(--red); margin: 0 0 12px; text-align: center; }
-        h2 { font-size: 14px; color: var(--red); margin: 32px 0 12px; }
-        .icon { display: block; margin: 0 auto; width: 52px; height: 52px; image-rendering: pixelated; }
-        .summary { text-align: center; }
-        .big { font-size: 18px; }
-        a { color: var(--red); }
-        a:hover, a:focus-visible { color: var(--bg); background: var(--red); }
-        input, button {
-            font: inherit;
-            color: var(--text);
-            background: var(--panel);
-            border: 4px solid var(--red_dark);
-            padding: 8px;
-            margin: 4px 0;
-        }
-        button { cursor: pointer; color: var(--red); }
-        button:hover, button:focus-visible { color: var(--bg); background: var(--red); }
-        input { width: 100%; box-sizing: border-box; }
-        table { width: 100%; border-collapse: collapse; margin: 8px 0; }
-        td, th { padding: 6px 4px; text-align: left; word-break: break-all; }
-        th { color: var(--red); }
-        tr:nth-child(even) td { background: var(--panel); }
-        td.n { text-align: right; white-space: nowrap; }
-        .PASSED { color: var(--pass); }
-        .FAILED { color: var(--red); }
-        .slow { color: #a08a3a; }
-        footer { margin-top: 32px; text-align: center; }
-    </style>
+    <link rel="stylesheet" href="../report.css">
+    <script src="../report.js"></script>
 </head>
 <body>
 <main>
@@ -67,16 +21,24 @@
         <table id="failed"></table>
     </div>
 
+    <h2>Seconds by module</h2>
+    <div id="modules"></div>
+
+    <h2>Tests by how long they take</h2>
+    <div id="lengths"></div>
+
     <h2>Every test</h2>
     <input id="filter" placeholder="Filter by name" aria-label="Filter by name">
     <p>
         <button data-sort="seconds">Slowest</button>
+        <button data-sort="count">Most tests</button>
         <button data-sort="name">By name</button>
-        <button data-sort="result">Failed first</button>
+        <button data-sort="failed">Failed first</button>
     </p>
-    <table id="all"></table>
+    <div id="all"></div>
 
     <footer>
+        <a href="../perf/">Perf</a>
         <a href="https://codeberg.org/deus/zoxel/src/branch/master/doc/plans/tests.md">Making them faster</a>
         <a href="https://github.com/deus0/zoxel/releases/tag/tests">The raw results</a>
     </footer>
@@ -84,24 +46,19 @@
 <script>
     // the latest results of master: meta.json and results.tsv, pulled here by update_tests.sh
     const repo = 'https://github.com/deus0/zoxel';
+    const whole = 'whole game';     // a test with no module before its name ran in the whole program
     let tests = [];
     let budget = 3;
     let sort = 'seconds';
 
-    const cell = (tag, text, cls) => {
-        const e = document.createElement(tag);
-        e.textContent = text;
-        if (cls) e.className = cls;
-        return e;
-    };
+    const seconds = (value) => `${value.toFixed(value < 10 ? 2 : 0)}s`;
 
     // why: the failed table's own column; elsewhere a failure's reason is its result's tooltip
-    const row = (test, why) => {
+    const row = (test, name, why) => {
         const tr = document.createElement('tr');
         const result = cell('td', test.result === 'PASSED' ? 'pass' : 'FAIL', test.result);
         if (test.why) result.title = test.why;
-        tr.append(cell('td', test.name),
-            cell('td', test.seconds.toFixed(2) + 's', 'n' + (test.seconds > budget ? ' slow' : '')), result);
+        tr.append(cell('td', name), cell('td', seconds(test.seconds), 'n' + (test.seconds > budget ? ' slow' : '')), result);
         if (why) tr.append(cell('td', test.why || ''));
         return tr;
     };
@@ -113,42 +70,67 @@
         return tr;
     };
 
+    const failedOf = (list) => list.filter((t) => t.result !== 'PASSED').length;
+
+    const modules = (list) => [...grouped(list, (t) => t.module)].map(([name, of]) =>
+        ({ name, of, seconds: sum(of, (t) => t.seconds), failed: failedOf(of) }));
+
+    const orders = {
+        seconds: (a, b) => b.seconds - a.seconds,
+        count: (a, b) => b.of.length - a.of.length,
+        name: (a, b) => a.name.localeCompare(b.name),
+        failed: (a, b) => b.failed - a.failed || b.seconds - a.seconds,
+    };
+
     const draw = () => {
-        const filter = document.getElementById('filter').value.toLowerCase();
-        const shown = tests.filter((t) => t.name.toLowerCase().includes(filter));
-        shown.sort(sort === 'name' ? (a, b) => a.name.localeCompare(b.name)
-            : sort === 'result' ? (a, b) => (a.result === 'PASSED') - (b.result === 'PASSED') || b.seconds - a.seconds
-            : (a, b) => b.seconds - a.seconds);
-        const all = document.getElementById('all');
-        all.replaceChildren(header(), ...shown.map((t) => row(t)));
+        const filter = by('filter').value.toLowerCase();
+        const shown = tests.filter((t) => `${t.module}/${t.name}`.toLowerCase().includes(filter));
+        const inside = sort === 'name' ? (a, b) => a.name.localeCompare(b.name)
+            : (a, b) => (a.result === 'PASSED') - (b.result === 'PASSED') || b.seconds - a.seconds;
+        const groups = modules(shown).sort(orders[sort]);
+        drawGroups(by('all'), groups.map((m) => ({
+            name: m.name,
+            texts: [[`${m.failed} failed`, 'FAILED'], [`${m.of.length} ${m.of.length === 1 ? 'test' : 'tests'}`, ''], [seconds(m.seconds), '']].slice(m.failed ? 0 : 1),
+            rows: () => m.of.sort(inside).map((t) => row(t, t.name)),
+        })), () => header(), filter !== '');
+    };
+
+    const drawBars = () => {
+        const all = modules(tests).sort(orders.seconds);
+        bars(by('modules'), all.map((m) => ({ name: m.name, value: m.seconds, title: `${m.of.length} tests, ${seconds(m.seconds)}`,
+            open: () => openGroup(by('all'), m.name) })), 16, seconds);
+        const edges = [0.5, 1, 3, 5, 10, Infinity];
+        bars(by('lengths'), edges.map((to, i) => {
+            const from = i ? edges[i - 1] : 0;
+            const count = tests.filter((t) => t.seconds >= from && t.seconds < to).length;
+            return { name: to === Infinity ? `over ${from}s` : `${from} to ${to}s`, value: count };
+        }));
     };
 
     const show = (meta) => {
         budget = meta.budget || budget;
-        const summary = document.getElementById('summary');
-        summary.replaceChildren();
+        const summary = by('summary');
         const big = cell('p', `${meta.passed}/${meta.total} passed`, 'big ' + (meta.failed || meta.missing_shards ? 'FAILED' : 'PASSED'));
         const line = cell('p', `${meta.failed} failed, ${meta.slow} over ${budget}s, ${meta.minutes} minutes of tests in all`);
         const when = document.createElement('p');
         when.append(`${meta.date.replace('T', ' ').replace('Z', ' utc')}, commit `);
-        const commit = document.createElement('a');
+        const commit = cell('a', meta.sha.slice(0, 9));
         commit.href = `${repo}/commit/${meta.sha}`;
-        commit.textContent = meta.sha.slice(0, 9);
         when.append(commit);
         if (meta.run) {
-            when.append(', ');
-            const run = document.createElement('a');
+            const run = cell('a', 'its run');
             run.href = meta.run;
-            run.textContent = 'its run';
-            when.append(run);
+            when.append(', ', run);
         }
-        summary.append(big, line, when);
+        summary.replaceChildren(big, line, when);
         if (meta.missing_shards) {
             summary.append(cell('p', `${meta.missing_shards} shards wrote no results: their runner died or was cancelled`, 'FAILED'));
         }
         const failed = tests.filter((t) => t.result !== 'PASSED');
-        document.getElementById('failed_section').hidden = failed.length === 0;
-        document.getElementById('failed').replaceChildren(header(true), ...failed.map((t) => row(t, true)));
+        by('failed_section').hidden = failed.length === 0;
+        by('failed').replaceChildren(header(true), ...failed.map((t) => row(t, `${t.module}/${t.name}`, true)));
+        drawBars();
+        sorts((order) => { sort = order; draw(); });
         draw();
     };
 
@@ -157,16 +139,17 @@
         fetch('results.tsv', { cache: 'no-cache' }).then((r) => r.text()),
     ]).then(([meta, tsv]) => {
         tests = tsv.split('\n').filter((l) => l.trim()).map((l) => {
-            const [name, seconds, result, why] = l.split('\t');
-            return { name, seconds: parseFloat(seconds) || 0, result: (result || '').trim(), why: (why || '').trim() };
+            const [path, time, result, why] = l.split('\t');
+            const at = path.indexOf('/');
+            return { module: at < 0 ? whole : path.slice(0, at) === '_' ? 'core' : path.slice(0, at), name: path.slice(at + 1), seconds: parseFloat(time) || 0,
+                result: (result || '').trim(), why: (why || '').trim() };
         });
         show(meta);
     }).catch(() => {
-        document.getElementById('summary').textContent = 'No results yet: they come with the next run of master.';
+        by('summary').textContent = 'No results yet: they come with the next run of master.';
     });
 
-    document.getElementById('filter').oninput = draw;
-    document.querySelectorAll('[data-sort]').forEach((b) => b.onclick = () => { sort = b.dataset.sort; draw(); });
+    by('filter').oninput = draw;
 </script>
 </body>
 </html>

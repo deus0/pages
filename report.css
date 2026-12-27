@@ -1,0 +1,88 @@
+:root {
+    --text: #a07e7e;
+    --red: #7e1111;
+    --red_dark: #270b0b;
+    --panel: #171616;
+    --bg: #000;
+    --pass: #5f9a46;
+    --fail: #d04a4a;
+    --mark: #b84040;
+}
+body {
+    color: var(--text);
+    background: var(--bg);
+    font: 12px/1.6 'Press Start 2P', monospace;
+    margin: 0;
+}
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+h1 { font-size: 24px; color: var(--mark); margin: 0 0 12px; text-align: center; }
+h2 { font-size: 14px; color: var(--mark); margin: 32px 0 12px; }
+.icon { display: block; margin: 0 auto; width: 52px; height: 52px; image-rendering: pixelated; }
+.summary { text-align: center; }
+.big { font-size: 18px; }
+a { color: var(--mark); }
+a:hover, a:focus-visible { color: #fff; background: var(--red); }
+input, button {
+    font: inherit;
+    color: var(--text);
+    background: var(--panel);
+    border: 4px solid var(--red_dark);
+    padding: 8px;
+    margin: 4px 0;
+}
+button { cursor: pointer; color: var(--text); }
+button:hover, button:focus-visible { color: #fff; background: var(--red); }
+input { width: 100%; box-sizing: border-box; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+td, th { padding: 6px 4px; text-align: left; word-break: break-all; }
+th { color: var(--mark); word-break: normal; }
+tr:nth-child(even) td { background: var(--panel); }
+td.n { text-align: right; white-space: nowrap; }
+.PASSED { color: var(--pass); }
+.FAILED { color: var(--fail); }
+.slow { color: #a08a3a; }
+footer { margin-top: 32px; text-align: center; }
+footer a { margin: 0 8px; }
+.faster { color: var(--pass); }
+.slower { color: var(--fail); }
+
+/* bars: a name, its bar from 0, its value; a name that opens its group is a button */
+.bars { display: grid; grid-template-columns: minmax(80px, 180px) 1fr auto; gap: 6px 10px; align-items: center; }
+.bars > div { min-width: 0; }
+.bars .name { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars .bar { height: 14px; min-width: 2px; background: var(--mark); border-radius: 0 4px 4px 0; }
+.bars .value { white-space: nowrap; }
+.bars .line:hover .bar { background: var(--text); }
+.bars .line { display: contents; }
+.name button { all: unset; cursor: pointer; }
+.name button:hover, .name button:focus-visible { color: var(--bg); background: var(--red); }
+
+/* groups: a module's tests, opened by its line */
+details { margin: 4px 0; background: var(--panel); }
+summary { cursor: pointer; display: flex; gap: 12px; padding: 8px; }
+summary:hover, summary:focus-visible { color: #fff; background: var(--red); }
+summary .group { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+details table { background: var(--bg); margin: 0; }
+button.on { color: #fff; background: var(--red); }
+
+/* a number's runs: small in a row, or large with its scale */
+svg.small { display: block; width: 120px; height: 28px; }
+svg.large { display: block; width: 100%; height: auto; }
+polyline { fill: none; stroke: var(--mark); stroke-width: 2; stroke-linejoin: round; }
+svg circle { fill: var(--mark); }
+svg text { fill: var(--text); font: 10px 'Press Start 2P', monospace; }
+svg .grid { stroke: var(--red_dark); stroke-width: 1; }
+svg .hit { fill: transparent; }
+svg .at { display: none; }
+svg .point:hover .at, svg .point:focus .at { display: inline; }
+tr.pick { cursor: pointer; }
+tr.pick:hover td { background: var(--red_dark); }
+@media (max-width: 600px) {
+    .usual { display: none; }
+    svg.small { width: 56px; }
+    .bars { grid-template-columns: minmax(60px, 110px) 1fr auto; }
+}
