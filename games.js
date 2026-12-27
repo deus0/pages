@@ -22,7 +22,7 @@ const games = [
         inside: ['A new land each world', 'Tap to hop, hold to leap'],
     },
     {
-        id: 'zwarm',
+        id: 'zwarm', repo: 'zwarm',
         name: 'Zwarm',
         kind: '2D from above',
         colors: ['#a974e8', '#2f1a4a'],
