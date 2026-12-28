@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# pulls zoxel's perf numbers (github's perf release, made each night by its perf workflow) into perf/
+# pulls the engine's perf numbers (github's perf release, made each night by its perf workflow) into perf/
 #   served at /perf/: index.html shows them
 # run by .forgejo/workflows/update.yml
 # needs curl and grep
 set -euo pipefail
 cd "$(dirname "$0")"
 
-base="https://github.com/deus0/zoxel/releases/download/perf"
+base="https://github.com/deus0/zox/releases/download/perf"
 files=(meta.json history.tsv)
 
 tmp="$(mktemp -d)"

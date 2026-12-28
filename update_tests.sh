@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# pulls zoxel's latest test results (github's tests release, made by each master run's report job) into tests/
-#   served at /tests/: index.html shows them, badge.json and slow.json are shields.io's endpoint badges (zoxel's readme)
+# pulls the engine's latest test results (github's tests release, made by each master run's report job) into tests/
+#   served at /tests/: index.html shows them, badge.json and slow.json are shields.io's endpoint badges (its readme)
 # run by .forgejo/workflows/update.yml
 # needs curl and grep
 set -euo pipefail
 cd "$(dirname "$0")"
 
-base="https://github.com/deus0/zoxel/releases/download/tests"
+base="https://github.com/deus0/zox/releases/download/tests"
 files=(meta.json badge.json slow.json results.tsv)
 
 tmp="$(mktemp -d)"
